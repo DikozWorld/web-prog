@@ -1,0 +1,41 @@
+@startuml lab1
+title Лабораторная работа №1. Классы и интерфейсы
+
+package "MyProject\\Classes" {
+
+  abstract class AbstractUser {
+    + {abstract} showInfo() : void
+  }
+
+  class User {
+    + {static} count : int = 0
+    + name : string
+    + login : string
+    - password : string
+    + __construct(name : string, login : string, password : string)
+    + showInfo() : void
+    + __destruct()
+  }
+
+  interface SuperUserInterface {
+    + getInfo() : array
+  }
+
+  class SuperUser {
+    + {static} count : int = 0
+    + role : string
+    + __construct(name : string, login : string, password : string, role : string)
+    + showInfo() : void
+    + getInfo() : array
+  }
+
+  AbstractUser <|-- User
+  User <|-- SuperUser
+  SuperUserInterface <|.. SuperUser
+}
+
+note "users.php создаёт 3 объекта User\nи 1 объект SuperUser" as N1
+N1 .. User
+N1 .. SuperUser
+
+@enduml
